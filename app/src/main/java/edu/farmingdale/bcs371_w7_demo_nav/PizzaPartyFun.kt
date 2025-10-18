@@ -35,7 +35,7 @@ import kotlin.math.ceil
 
 // ToDo 9: make this composable navigatable and then add a button to navigate to the GPA calculator
 @Composable
-fun PizzaPartyScreen( modifier: Modifier = Modifier) {
+fun PizzaPartyScreen( navController: NavController, modifier: Modifier = Modifier) {
     var totalPizzas by remember { mutableIntStateOf(0) }
     var numPeopleInput by remember { mutableStateOf("") }
     var hungerLevel by remember { mutableStateOf("Medium") }
@@ -67,15 +67,21 @@ fun PizzaPartyScreen( modifier: Modifier = Modifier) {
             modifier = modifier.padding(top = 16.dp, bottom = 16.dp)
         )
         Button(
-            onClick = {            totalPizzas = calculateNumPizzas(numPeopleInput.toInt(),
+            onClick = {
+                totalPizzas = calculateNumPizzas(numPeopleInput.toInt(),
                 hungerLevel)
-
             },
             modifier = modifier.fillMaxWidth()
         ) {
             Text("Calculate")
         }
 
+        Button(
+            onClick = { navController.navigate("gpa_calculator")},
+            modifier = Modifier.fillMaxWidth()
+        ){
+            Text("Go to GPA Calculator")
+        }
     }
 }
 

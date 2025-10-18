@@ -1,5 +1,6 @@
 package edu.farmingdale.bcs371_w7_demo_nav
 
+import android.R.attr.enabled
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -52,26 +53,34 @@ class MainActivity2 : ComponentActivity() {
 @Composable
 fun BasicOperations(name: String, modifier: Modifier = Modifier) {
     val  context = LocalContext.current
+    var clicked by remember { mutableStateOf(true) }
 
     Column {
         Spacer(modifier = Modifier.padding(50.dp))
-        Button( onClick = {
-            val newInt = Intent(Intent.ACTION_VIEW)
-            newInt.setData(Uri.parse("geo:0,0?q=Farmingdale State College, NY"))
-            context.startActivity(newInt)
-        },
-            modifier= Modifier.padding(start = 40.dp, end = 40.dp)) {
+        Button(
+            onClick = {
+                val newInt = Intent(Intent.ACTION_VIEW)
+                newInt.setData(Uri.parse("geo:0,0?q=Farmingdale State College, NY"))
+                context.startActivity(newInt)
+            },
+            modifier= Modifier.padding(start = 40.dp, end = 40.dp),
+            enabled =clicked
+        ) {
             Icon( imageVector = Icons.Default.LocationOn, contentDescription = "Location")
             Text("Show me  Farmingdale")
         }
         HorizontalDivider(thickness = DividerDefaults.Thickness)
 
-        Button( onClick = {
-            val newInt = Intent(Intent.ACTION_VIEW)
-            // ToDo 1: create implicit intent to open a web page or call a phone number
-            context.startActivity(newInt)
-        },
-            modifier= Modifier.padding(start = 40.dp, end = 40.dp)) {
+        Button(
+            onClick = {
+                val newInt = Intent(Intent.ACTION_DIAL)
+                // ToDo 1: create implicit intent to open a web page or call a phone number
+                newInt.setData(Uri.parse("tel:1234567890"))
+                context.startActivity(newInt)
+            },
+            modifier= Modifier.padding(start = 40.dp, end = 40.dp),
+            enabled =clicked
+        ){
             Icon( imageVector = Icons.Default.Phone, contentDescription = "Phone")
             Text("Call Me")
         }
@@ -80,24 +89,27 @@ fun BasicOperations(name: String, modifier: Modifier = Modifier) {
 
         Button( onClick = {
             // ToDo 2: create explicit intent to open a new activity
-            
+            context.startActivity(Intent(context, MainActivity::class.java))
         },
-            modifier= Modifier.padding(start = 40.dp, end = 40.dp)) {
+            modifier= Modifier.padding(start = 40.dp, end = 40.dp),
+            enabled =clicked
+        ) {
             Icon( imageVector = Icons.Default.Info, contentDescription = "Phone")
-            Text("Go To activity 2")
+            Text("Go To Main Activity", Modifier.padding(10.dp))
         }
 
         // ToDo 3: Change the spacing between the icons and text to be 10dp
         // ToDo 4: Add a horizontal divider between the buttons
-
+        HorizontalDivider(thickness = DividerDefaults.Thickness)
 
         // ToDo 5: This switch is not working fix it
         Switch(
-            checked = true,
-            onCheckedChange = {  },
+            checked = clicked,
+            onCheckedChange = { clicked = it },
             modifier = Modifier.padding(10.dp),
         )
         // ToDo 6: when the switch is off, disable the buttons
+
     }
 
 
